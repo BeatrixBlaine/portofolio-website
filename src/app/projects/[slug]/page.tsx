@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BookingSimulator from "@/components/BookingSimulator";
 import BrowserFrame from "@/components/BrowserFrame";
 import Button from "@/components/Button";
 import Chip, { ChipList } from "@/components/Chip";
@@ -105,6 +106,13 @@ export default async function ProjectPage({ params }: Props) {
           />
         </BrowserFrame>
       </section>
+
+      {/* Request simulator (NawasenaHost only) */}
+      {project.slug === "nawasenahost" && (
+        <section className="container-page border-b border-dark-outline-variant py-section-sm">
+          <BookingSimulator />
+        </section>
+      )}
 
       {/* Engineering highlights */}
       <section className="container-page border-b border-dark-outline-variant py-section-sm">
