@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* keeps anchor targets clear of the sticky navbar */
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    @apply bg-dark-surface font-body text-dark-on-surface antialiased selection:bg-electric-indigo selection:text-light-on-primary;
+  }
+}
+
+@layer components {
+  /* 1200px centred container: 32px gutters on desktop, 20px on mobile */
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-gutter-xl;
+  }
+
+  /* vertical section rhythm: 56px mobile, 88px desktop */
+  .section-y {
+    @apply py-section-sm md:py-section-lg;
+  }
+}
+
+/* Material Symbols icon font (loaded in app/layout.tsx) */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
