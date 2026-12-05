@@ -34,7 +34,6 @@ export interface CaseStudy {
     image: { src: string; alt: string; width: number; height: number };
   };
   capabilities?: string[];
-  topology?: { caption: string; flow: string; nodes: { name: string; primary?: boolean }[] };
 }
 
 export const nawasenaHost: CaseStudy = {
@@ -115,22 +114,6 @@ export const nawasenaHost: CaseStudy = {
       width: 1600,
       height: 762,
     },
-  },
-  topology: {
-    caption: "MICROSERVICES TOPOLOGY",
-    flow: "nginx → Spring Cloud Gateway → Eureka",
-    nodes: [
-      { name: "api-gateway", primary: true },
-      { name: "auth-service" },
-      { name: "hotel-service" },
-      { name: "room-service" },
-      { name: "availability-service" },
-      { name: "booking-service" },
-      { name: "customer-service" },
-      { name: "payment-service" },
-      { name: "eureka-server" },
-      { name: "admin-panel" },
-    ],
   },
 };
 

@@ -466,9 +466,9 @@ export default function FeignJwtSimulator() {
           How does one service call another with a JWT?
         </h2>
         <p className="max-w-3xl text-pretty font-body text-body-md text-dark-on-surface-variant">
-          Services do not forward the guest&apos;s login. Each service has its own identity: it asks auth-service for a
-          token with OAuth2 Client Credentials, and Spring Cloud OpenFeign attaches it to every call. Follow one
-          Feign call from start to finish.
+          Most services do not forward the guest&apos;s login (hotel-service is the one exception, for audit events).
+          Each service has its own identity: it asks auth-service for a token with OAuth2 Client Credentials, and
+          Spring Cloud OpenFeign attaches it to every call. Follow one Feign call from start to finish.
         </p>
       </div>
 

@@ -9,6 +9,7 @@ import Button from "@/components/Button";
 import Chip, { ChipList } from "@/components/Chip";
 import Icon from "@/components/Icon";
 import RichText from "@/components/RichText";
+import ServiceMap from "@/components/ServiceMap";
 import { caseStudies, getCaseStudy } from "@/data/projects";
 
 // Only the slugs below exist; anything else is a 404.
@@ -137,26 +138,9 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </div>
 
-        {project.topology && (
-          <div className="mt-gutter-xl flex flex-col gap-gutter-md rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-lg">
-            <div className="flex flex-col justify-between gap-gutter-xs sm:flex-row sm:items-center">
-              <span className="font-mono text-mono-sm text-dark-on-surface-variant">{project.topology.caption}</span>
-              <span className="font-mono text-mono-sm text-dark-primary">{project.topology.flow}</span>
-            </div>
-            <div className="grid grid-cols-2 gap-gutter-sm sm:grid-cols-3 lg:grid-cols-5">
-              {project.topology.nodes.map((node) => (
-                <div
-                  key={node.name}
-                  className={`rounded border p-3 text-center font-mono text-mono-sm ${
-                    node.primary
-                      ? "border-electric-indigo bg-dark-surface-container text-dark-primary"
-                      : "border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface"
-                  }`}
-                >
-                  {node.name}
-                </div>
-              ))}
-            </div>
+        {project.slug === "nawasenahost" && (
+          <div className="mt-gutter-xl">
+            <ServiceMap variant="full" />
           </div>
         )}
       </section>
