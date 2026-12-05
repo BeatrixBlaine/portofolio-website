@@ -259,6 +259,44 @@ export const journey = [
   },
 ] as { step: string; title: string; note: string; href: string; current?: boolean }[];
 
+export interface Certificate {
+  title: string;
+  issuer: string;
+  date: string;
+  detail: string;
+  status: "completed" | "in-progress";
+  credentialId?: string;
+  link?: { label: string; href: string };
+}
+
+// Oldest first, same order as the learning journey above it.
+export const certificates: Certificate[] = [
+  {
+    title: "Java Fundamentals",
+    issuer: "Coddy",
+    date: "Jun 2026",
+    detail: "Completed the Java Fundamentals section",
+    status: "completed",
+    credentialId: "FU2Vmn-java-jx1zAL",
+    link: { label: "View certificate (PDF)", href: "/certificates/coddy-java-fundamentals.pdf" },
+  },
+  {
+    title: "Spring Boot 4, Spring 7 & Hibernate",
+    issuer: "Udemy",
+    date: "Oct 2026",
+    detail: "35.5 hours, instructor Chad Darby",
+    status: "completed",
+    link: { label: "View certificate", href: "https://ude.my/UC-ece9d8f7-05be-4ede-b94f-5d28e359ae0c" },
+  },
+  {
+    title: "Spring Security",
+    issuer: "Udemy",
+    date: "In progress",
+    detail: "Course not finished yet",
+    status: "in-progress",
+  },
+];
+
 export const currentlyLearning = ["Microservices", "Docker", "OAuth2", "Spring Security", "Cloud Deployment"];
 
 export const skillGroups = [

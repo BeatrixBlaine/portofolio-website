@@ -1,3 +1,4 @@
+import Button from "../Button";
 import Icon from "../Icon";
 import ContactForm from "./ContactForm";
 import { site } from "@/data/site";
@@ -37,6 +38,12 @@ export default function Contact() {
               </li>
             ))}
           </ul>
+
+          <div className="pt-gutter-sm">
+            <Button href={site.cv} variant="secondary" icon="download" download>
+              Download CV
+            </Button>
+          </div>
         </div>
 
         <ContactForm />

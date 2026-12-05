@@ -34,6 +34,9 @@ export default function Hero() {
             <Button href={site.github} variant="secondary" icon="open_in_new" size="lg">
               GitHub
             </Button>
+            <Button href={site.cv} variant="secondary" icon="download" size="lg" download>
+              Download CV
+            </Button>
           </div>
         </div>
 
