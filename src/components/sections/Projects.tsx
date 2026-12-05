@@ -4,22 +4,13 @@ import Chip, { ChipList } from "../Chip";
 import Icon from "../Icon";
 import RichText from "../RichText";
 import SectionHeader from "../SectionHeader";
+import ServiceMap from "../ServiceMap";
 import DashboardMock from "../mocks/DashboardMock";
 import BakeryMock from "../mocks/BakeryMock";
 import { blondBakery, moreWork, nawasenaHost } from "@/data/projects";
 
 const cardHover =
   "transition-all duration-card-lift ease-card-lift hover:border-electric-indigo hover:shadow-[0_0_28px_-8px_rgba(99,102,241,0.22)]";
-
-const serviceNodes = [
-  "auth-service",
-  "hotel-service",
-  "room-service",
-  "availability",
-  "booking-service",
-  "customer-service",
-  "payment-service",
-];
 
 function NawasenaCard() {
   const p = nawasenaHost;
@@ -73,40 +64,15 @@ function NawasenaCard() {
             <span className="text-right font-mono text-mono-sm text-dark-primary">Eureka Service Discovery</span>
           </div>
 
-          <div className="flex flex-col gap-gutter-md">
-            <div className="grid grid-cols-1 items-center gap-gutter-sm sm:grid-cols-3">
-              <div className="rounded border border-dark-outline-variant bg-dark-surface-container p-3 text-center">
-                <div className="font-mono text-mono-sm text-dark-on-surface">nginx</div>
-                <div className="font-mono text-mono-sm text-dark-on-surface-variant">Load Balancer</div>
-              </div>
-              <div className="rounded border border-electric-indigo bg-dark-surface-container-high p-3 text-center">
-                <div className="font-mono text-mono-sm text-dark-primary">API Gateway</div>
-                <div className="font-mono text-mono-sm text-dark-on-surface-variant">OAuth2 / JWT</div>
-              </div>
-              <div className="rounded border border-dark-outline-variant bg-dark-surface-container p-3 text-center">
-                <div className="font-mono text-mono-sm text-dark-on-surface">Admin Panel</div>
-                <div className="font-mono text-mono-sm text-dark-on-surface-variant">Thymeleaf + Chart.js</div>
-              </div>
-            </div>
+          <ServiceMap variant="compact" />
 
-            <div className="text-center font-mono text-mono-sm text-dark-on-surface-variant">
-              ↓ OpenFeign + Eureka Discovery ↓
-            </div>
-
-            <div className="grid grid-cols-2 gap-gutter-sm sm:grid-cols-4">
-              {serviceNodes.map((name) => (
-                <div
-                  key={name}
-                  className="rounded-sm border border-dark-outline-variant bg-dark-surface-container-low px-3 py-2 text-center font-mono text-mono-sm text-dark-on-surface"
-                >
-                  {name}
-                </div>
-              ))}
-              <div className="rounded-sm border border-electric-indigo bg-dark-surface-container px-3 py-2 text-center font-mono text-mono-sm text-dark-primary">
-                MySQL + Docker
-              </div>
-            </div>
-          </div>
+          <Link
+            href={`/projects/${p.slug}#architecture`}
+            className="inline-flex items-center gap-gutter-xs self-start font-mono text-mono-sm text-dark-primary hover:underline"
+          >
+            <span>Explore the full map</span>
+            <Icon name="arrow_forward" className="text-[16px]" />
+          </Link>
         </div>
       </div>
 
