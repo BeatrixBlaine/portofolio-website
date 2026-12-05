@@ -86,28 +86,30 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Product preview */}
-      <section className="container-page border-b border-dark-outline-variant py-section-sm">
-        <div className="mb-gutter-md flex flex-col justify-between gap-gutter-sm sm:flex-row sm:items-end">
-          <div className="flex flex-col gap-1">
-            <span className="font-mono text-mono-sm text-dark-primary">{project.preview.eyebrow}</span>
-            <h2 className="font-headline text-headline-md text-dark-on-surface">{project.preview.title}</h2>
+      {/* Product previews */}
+      {[project.preview, ...(project.morePreviews ?? [])].map((preview, i) => (
+        <section key={preview.image.src} className="container-page border-b border-dark-outline-variant py-section-sm">
+          <div className="mb-gutter-md flex flex-col justify-between gap-gutter-sm sm:flex-row sm:items-end">
+            <div className="flex flex-col gap-1">
+              <span className="font-mono text-mono-sm text-dark-primary">{preview.eyebrow}</span>
+              <h2 className="font-headline text-headline-md text-dark-on-surface">{preview.title}</h2>
+            </div>
+            <span className="font-mono text-mono-sm text-dark-on-surface-variant">{preview.note}</span>
           </div>
-          <span className="font-mono text-mono-sm text-dark-on-surface-variant">{project.preview.note}</span>
-        </div>
 
-        <BrowserFrame variant={project.preview.frame} url={project.preview.url} right={project.preview.frameRight}>
-          <Image
-            src={project.preview.image.src}
-            alt={project.preview.image.alt}
-            width={project.preview.image.width}
-            height={project.preview.image.height}
-            sizes="(min-width: 1264px) 1136px, 100vw"
-            className="h-auto w-full"
-            priority
-          />
-        </BrowserFrame>
-      </section>
+          <BrowserFrame variant={preview.frame} url={preview.url} right={preview.frameRight}>
+            <Image
+              src={preview.image.src}
+              alt={preview.image.alt}
+              width={preview.image.width}
+              height={preview.image.height}
+              sizes="(min-width: 1264px) 1136px, 100vw"
+              className="block h-auto w-full"
+              priority={i === 0}
+            />
+          </BrowserFrame>
+        </section>
+      ))}
 
       {/* Request simulator (NawasenaHost only) */}
       {project.slug === "nawasenahost" && (

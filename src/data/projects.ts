@@ -6,6 +6,16 @@ export interface Highlight {
   body: string;
 }
 
+export interface Preview {
+  eyebrow: string;
+  title: string;
+  note: string;
+  frame: "app" | "bakery";
+  url: string;
+  frameRight: string;
+  image: { src: string; alt: string; width: number; height: number };
+}
+
 export interface CaseStudy {
   slug: "nawasenahost" | "blond-bakery";
   name: string;
@@ -24,15 +34,9 @@ export interface CaseStudy {
   /** chips on the detail page */
   detailTech: string[];
   highlights: Highlight[];
-  preview: {
-    eyebrow: string;
-    title: string;
-    note: string;
-    frame: "app" | "bakery";
-    url: string;
-    frameRight: string;
-    image: { src: string; alt: string; width: number; height: number };
-  };
+  preview: Preview;
+  /** extra screenshots shown under the main preview */
+  morePreviews?: Preview[];
   capabilities?: string[];
 }
 
@@ -145,19 +149,35 @@ export const blondBakery: CaseStudy = {
     },
   ],
   preview: {
-    eyebrow: "PRE-ORDER CHECKOUT FLOW",
-    title: "Live Production UI: Your Order",
+    eyebrow: "LIVE HOMEPAGE",
+    title: "Live Production UI: The Homepage",
     note: "blondthebakery.com",
     frame: "bakery",
     url: "blondthebakery.com",
     frameRight: "PRE-ORDER",
     image: {
-      src: "/images/blond-checkout.png",
-      alt: "Blond the Bakery pre-order page showing pickup details, two cart items and an order summary with a Send Order via WhatsApp button.",
+      src: "/images/blond-home.png",
+      alt: "Blond the Bakery homepage: the BLOND wordmark centred on a cream background, the tagline \"A small neighbourhood bakery.\" and three buttons: Our Story, Our Menu and Pre-Order.",
       width: 1600,
-      height: 768,
+      height: 771,
     },
   },
+  morePreviews: [
+    {
+      eyebrow: "PRE-ORDER CHECKOUT FLOW",
+      title: "Live Production UI: Your Order",
+      note: "blondthebakery.com",
+      frame: "bakery",
+      url: "blondthebakery.com",
+      frameRight: "PRE-ORDER",
+      image: {
+        src: "/images/blond-checkout.png",
+        alt: "Blond the Bakery pre-order page showing pickup details, two cart items and an order summary with a Send Order via WhatsApp button.",
+        width: 1600,
+        height: 768,
+      },
+    },
+  ],
 };
 
 export const caseStudies: CaseStudy[] = [nawasenaHost, blondBakery];

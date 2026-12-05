@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import BrowserFrame from "../BrowserFrame";
 import Button from "../Button";
 import Chip, { ChipList } from "../Chip";
 import Icon from "../Icon";
@@ -6,7 +8,6 @@ import RichText from "../RichText";
 import SectionHeader from "../SectionHeader";
 import ServiceMap from "../ServiceMap";
 import DashboardMock from "../mocks/DashboardMock";
-import BakeryMock from "../mocks/BakeryMock";
 import { blondBakery, moreWork, nawasenaHost } from "@/data/projects";
 
 const cardHover =
@@ -115,7 +116,16 @@ function BlondCard() {
       </div>
 
       <div className="lg:col-span-6">
-        <BakeryMock />
+        <BrowserFrame variant={p.preview.frame} url={p.preview.url} right={p.preview.frameRight}>
+          <Image
+            src={p.preview.image.src}
+            alt={p.preview.image.alt}
+            width={p.preview.image.width}
+            height={p.preview.image.height}
+            sizes="(min-width: 1264px) 560px, (min-width: 1024px) 45vw, 100vw"
+            className="block h-auto w-full"
+          />
+        </BrowserFrame>
       </div>
     </article>
   );
