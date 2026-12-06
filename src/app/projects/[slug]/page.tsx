@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BookingSimulator from "@/components/BookingSimulator";
 import FeignJwtSimulator from "@/components/FeignJwtSimulator";
+import ConcurrencySimulator from "@/components/ConcurrencySimulator";
 import BrowserFrame from "@/components/BrowserFrame";
 import Button from "@/components/Button";
 import Chip, { ChipList } from "@/components/Chip";
@@ -120,6 +121,11 @@ export default async function ProjectPage({ params }: Props) {
       {project.slug === "nawasenahost" && (
         <section className="container-page border-b border-dark-outline-variant py-section-sm">
           <FeignJwtSimulator />
+        </section>
+      )}
+      {project.slug === "nawasenahost" && (
+        <section className="container-page border-b border-dark-outline-variant py-section-sm">
+          <ConcurrencySimulator />
         </section>
       )}
 
