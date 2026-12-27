@@ -209,8 +209,8 @@ export const moreWork: SmallProject[] = [
     title: "Spring Security Banking API",
     icon: "shield",
     description:
-      "Custom authentication providers, role-based access control and custom access-denied exception handling for financial endpoints.",
-    tech: ["Java", "Spring Security", "RBAC"],
+      "Bank-style API built to learn Spring Security from the inside: custom authentication providers, authority-based access, CSRF cookie and CORS, custom filters, stateless JWT (issued and validated by my own filters), method-level security and custom 401/403 handlers.",
+    tech: ["Java 25", "Spring Boot 4", "Spring Security", "JWT", "MySQL"],
     href: "https://github.com/BeatrixBlaine/SpringSecurity",
     label: "github.com/BeatrixBlaine/SpringSecurity",
   },
@@ -247,7 +247,7 @@ export const journey = [
   {
     step: "STEP 04",
     title: "Spring Security",
-    note: "Auth and roles",
+    note: "Custom filters, CSRF, JWT, method security",
     href: "https://github.com/BeatrixBlaine/SpringSecurity",
   },
   {
