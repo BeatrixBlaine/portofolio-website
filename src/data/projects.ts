@@ -215,6 +215,15 @@ export const moreWork: SmallProject[] = [
     label: "github.com/BeatrixBlaine/SpringSecurity",
   },
   {
+    title: "OAuth2 Login Demo",
+    icon: "login",
+    description:
+      "Small Spring Boot app for learning social login: OAuth2 Authorization Code flow with GitHub and Facebook next to a classic form login, one protected route and a controller that tells the two kinds of principal apart.",
+    tech: ["Java 25", "Spring Boot 4", "Spring Security", "OAuth2 Client", "Maven"],
+    href: "https://github.com/BeatrixBlaine/OAuth2LoginDemo",
+    label: "github.com/BeatrixBlaine/OAuth2LoginDemo",
+  },
+  {
     title: "Django E-commerce",
     icon: "shopping_bag",
     description:
@@ -251,10 +260,16 @@ export const journey = [
     href: "https://github.com/BeatrixBlaine/SpringSecurity",
   },
   {
-    step: "STEP 05 · CURRENT",
+    step: "STEP 05",
     title: "NawasenaHost",
     note: "Microservices platform",
     href: "https://github.com/BeatrixBlaine/NawasenaHost",
+  },
+  {
+    step: "STEP 06 · CURRENT",
+    title: "OAuth2 Login Demo",
+    note: "GitHub and Facebook social login",
+    href: "https://github.com/BeatrixBlaine/OAuth2LoginDemo",
     current: true,
   },
 ] as { step: string; title: string; note: string; href: string; current?: boolean }[];

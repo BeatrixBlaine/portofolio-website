@@ -8,7 +8,7 @@ export default function LearningJourney() {
     <section id="journey" className="container-page section-y border-b border-dark-outline-variant">
       <SectionHeader eyebrow="03 / LEARNING JOURNEY" title="Always learning, always building." level="h3" />
 
-      <ol className="grid grid-cols-1 gap-gutter-md md:grid-cols-5">
+      <ol className="grid grid-cols-1 gap-gutter-md md:grid-cols-3">
         {journey.map((item) => (
           <li key={item.title} className="flex">
             <a

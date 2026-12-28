@@ -133,7 +133,7 @@ function BlondCard() {
 
 function MoreWork() {
   return (
-    <div className="mt-gutter-xl grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-3">
+    <div className="mt-gutter-xl grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2">
       {moreWork.map((item) => (
         <article
           key={item.title}
