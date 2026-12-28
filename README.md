@@ -40,9 +40,10 @@ one component tree instead of six HTML files.
 ## Notes
 
 - **Download CV** buttons link to `/Muhammad_Irsyad_Ibrahim_CV.pdf` in `public/`.
-- **Contact form** needs no backend: submitting opens the visitor's email app with the message prefilled. To send
-  directly from the site, replace `handleSubmit` in `src/components/sections/ContactForm.tsx` with a request to an
-  API route (Resend, Formspree, etc.).
+- **Contact form** sends through [Formspree](https://formspree.io). Create a free form there, then set
+  `NEXT_PUBLIC_FORMSPREE_ID` (the part after `/f/` in the form URL) in `.env.local` and in the Vercel project settings,
+  and redeploy, because the value is baked in at build time. Without it the form falls back to opening the visitor's
+  email app with the message prefilled (`src/components/sections/ContactForm.tsx`).
 - **Icons** use the Material Symbols font loaded from Google Fonts in `src/app/layout.tsx`.
 - Set `NEXT_PUBLIC_SITE_URL` (for example in Vercel) so Open Graph URLs resolve to your real domain.
 - Deploy: push to GitHub and import the repo in Vercel. No extra configuration is needed.
